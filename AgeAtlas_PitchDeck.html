@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgeAtlas — Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --ink: #1a2e2e;
+    --paper: #faf7f2;
+    --teal: #2e5d5d;
+    --teal-dark: #1a4040;
+    --teal-light: #7fa3a3;
+    --amber: #c9923f;
+    --coral: #c97259;
+    --muted: #5a6e6e;
+    --line: #d4c9b8;
+    --accent: #2e5d5d;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* ——— Slide Container ——— */
+  .deck {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .slide {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .slide-inner {
+    max-width: 1100px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ——— Slide Number Badge ——— */
+  .slide-num {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .slide-label {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ——— Typography System ——— */
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+  }
+
+  .h-display {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 30px;
+  }
+
+  .h-display em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--teal);
+  }
+
+  .h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 28px;
+  }
+
+  .h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 780px;
+  }
+
+  .body {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink);
+    max-width: 720px;
+  }
+
+  .small {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  strong { font-weight: 600; color: var(--ink); }
+
+  em.italic {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+  }
+
+  /* ——— Slide 1: Cover ——— */
+  .cover {
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.7;
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+  }
+
+  .wordmark {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(72px, 12vw, 160px);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    line-height: 0.9;
+    margin-bottom: 20px;
+  }
+
+  .wordmark .a1 { color: var(--ink); }
+  .wordmark .a2 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--teal);
+    font-weight: 400;
+  }
+
+  .tagline {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.5vw, 32px);
+    color: var(--muted);
+    margin-bottom: 60px;
+    letter-spacing: 0.01em;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    margin: 0 auto;
+    max-width: 600px;
+  }
+
+  /* Decorative organ map SVG on cover */
+  .organ-map {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140%;
+    max-width: 900px;
+    opacity: 0.08;
+    z-index: 1;
+  }
+
+  /* ——— Slide 2: Problem ——— */
+  .problem-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .problem-body { grid-template-columns: 1fr; gap: 40px; }
+    .slide { padding: 40px 30px; }
+  }
+
+  .quote-card {
+    background: white;
+    border-left: 3px solid var(--teal);
+    padding: 40px 36px;
+    position: relative;
+  }
+
+  .quote-mark {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 80px;
+    color: var(--teal-light);
+    opacity: 0.4;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .quote-attribution {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ——— Slide 3: The Gap ——— */
+  .gap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 900px) {
+    .gap-grid { grid-template-columns: 1fr; }
+  }
+
+  .gap-card {
+    padding: 32px 28px;
+    border: 1px solid var(--line);
+    background: white;
+    position: relative;
+  }
+
+  .gap-card.conventional { background: #f5ede0; }
+  .gap-card.ageatlas {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+  .gap-card.ageatlas h3,
+  .gap-card.ageatlas li { color: white; }
+  .gap-card.ageatlas .gap-label { color: rgba(255,255,255,0.7); }
+
+  .gap-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .gap-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .gap-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .gap-card li {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 10px 0;
+    padding-left: 22px;
+    position: relative;
+    border-bottom: 1px dashed rgba(0,0,0,0.08);
+  }
+
+  .gap-card.ageatlas li {
+    border-bottom-color: rgba(255,255,255,0.15);
+  }
+
+  .gap-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+  }
+  .gap-card.ageatlas li::before {
+    color: var(--amber);
+  }
+  .gap-card.conventional li::before {
+    content: '×';
+    color: var(--coral);
+  }
+
+  .gap-card li:last-child { border-bottom: none; }
+
+  /* ——— Slide 4: Solution ——— */
+  .solution-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .solution-hero { grid-template-columns: 1fr; }
+  }
+
+  .radar-mockup {
+    aspect-ratio: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .pillar-list {
+    margin-top: 30px;
+  }
+
+  .pillar {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pillar:last-child { border-bottom: none; }
+
+  .pillar-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--teal);
+    line-height: 1;
+    min-width: 30px;
+    font-weight: 400;
+  }
+
+  .pillar-text h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .pillar-text p {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ——— Slide 5: How It Works ——— */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+    position: relative;
+  }
+
+  @media (max-width: 900px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+  }
+
+  .flow-step {
+    text-align: left;
+    position: relative;
+  }
+
+  .flow-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    margin-bottom: 14px;
+  }
+
+  .flow-step h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .flow-step p {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .flow-step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  /* ——— Slide 6: Market ——— */
+  .market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    margin-top: 50px;
+  }
+
+  @media (max-width: 900px) {
+    .market-grid { grid-template-columns: 1fr; }
+  }
+
+  .market-box {
+    text-align: left;
+    padding: 36px 32px;
+    background: white;
+    border-top: 4px solid var(--teal);
+    position: relative;
+  }
+
+  .market-box.sam { border-top-color: var(--amber); }
+  .market-box.som { border-top-color: var(--coral); }
+
+  .market-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .market-value {
+    font-family: 'Fraunces', serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .market-unit {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--teal);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .market-desc {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ——— Slide 7: Competitive ——— */
+  .positioning-map {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 1.4;
+    margin: 40px auto;
+    position: relative;
+    background: white;
+    border: 1px solid var(--line);
+  }
+
+  /* ——— Slide 8: Business Model ——— */
+  .revenue-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+  }
+
+  .revenue-table th {
+    text-align: left;
+    padding: 14px 18px;
+    background: var(--teal);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+  }
+
+  .revenue-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    vertical-align: top;
+  }
+
+  .revenue-table tr:hover td { background: #f5ede0; }
+
+  .price-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--teal);
+    color: white;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .price-pill.sec { background: var(--amber); color: var(--ink); }
+
+  /* ——— Slide 9: Unit Economics ——— */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 900px) {
+    .metric-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  .metric {
+    padding: 24px 20px;
+    background: white;
+    border-left: 3px solid var(--teal);
+  }
+
+  .metric-value {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .metric-value em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ltv-narrative {
+    margin-top: 40px;
+    padding: 30px 36px;
+    background: var(--teal);
+    color: white;
+    border-left: 4px solid var(--amber);
+  }
+
+  .ltv-narrative p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  /* ——— Slide 10: Roadmap ——— */
+  .roadmap {
+    position: relative;
+    margin-top: 60px;
+    padding-left: 30px;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .roadmap-item {
+    position: relative;
+    padding-bottom: 36px;
+  }
+
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--teal);
+  }
+
+  .roadmap-item.active::before {
+    background: var(--teal);
+  }
+
+  .roadmap-item.active::after {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 9px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  .roadmap-phase {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+
+  .roadmap-item h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .roadmap-item p {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  .roadmap-metric {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--teal);
+  }
+
+  /* ——— Slide 11: Team ——— */
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-top: 50px;
+  }
+
+  @media (max-width: 900px) {
+    .team-grid { grid-template-columns: 1fr; }
+  }
+
+  .founder {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    .founder { grid-template-columns: 1fr; }
+  }
+
+  .founder-avatar {
+    width: 120px;
+    height: 120px;
+    background: var(--teal);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 52px;
+    font-weight: 400;
+    font-style: italic;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .founder-avatar.aulia { background: var(--amber); color: var(--ink); }
+
+  .founder-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .founder h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .founder-spec {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .founder-desc {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* ——— Slide 12: Ask ——— */
+  .ask-slide {
+    background: var(--teal);
+    color: white;
+  }
+
+  .ask-slide .eyebrow { color: var(--amber); }
+  .ask-slide .h-display { color: white; }
+  .ask-slide .h-display em { color: var(--amber); }
+
+  .ask-number {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(90px, 14vw, 180px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--amber);
+    margin: 40px 0;
+  }
+
+  .ask-number em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 0.6em;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+  }
+
+  .use-of-funds {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 40px;
+    margin-top: 50px;
+    max-width: 720px;
+  }
+
+  @media (max-width: 600px) {
+    .use-of-funds { grid-template-columns: 1fr; }
+  }
+
+  .fund-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .fund-pct {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--amber);
+    min-width: 42px;
+  }
+
+  .fund-item p {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.4;
+  }
+
+  /* ——— Slide 13: Vision ——— */
+  .vision-slide {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+  }
+
+  .vision-slide .h-display {
+    color: var(--paper);
+    max-width: 900px;
+    margin: 0 auto 40px;
+  }
+
+  .vision-slide .h-display em { color: var(--amber); }
+
+  .vision-tagline {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--teal-light);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-line {
+    margin-top: 60px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  /* ——— Nav ——— */
+  .nav {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 8px;
+    border-radius: 4px;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    opacity: 0.4;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-dot:hover, .nav-dot.active {
+    opacity: 1;
+    transform: scale(1.4);
+    background: var(--teal);
+  }
+
+  /* ——— Animations ——— */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-inner > * {
+    animation: fadeUp 0.8s ease-out backwards;
+  }
+
+  .slide.visible .slide-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .slide.visible .slide-inner > *:nth-child(2) { animation-delay: 0.15s; }
+  .slide.visible .slide-inner > *:nth-child(3) { animation-delay: 0.25s; }
+  .slide.visible .slide-inner > *:nth-child(4) { animation-delay: 0.35s; }
+  .slide.visible .slide-inner > *:nth-child(5) { animation-delay: 0.45s; }
+
+  /* Page break hints for PDF export */
+  @media print {
+    .slide { page-break-after: always; min-height: 100vh; }
+    .nav { display: none; }
+  }
+
+  /* ——— Highlight text ——— */
+  .hl {
+    background: linear-gradient(180deg, transparent 60%, rgba(201, 146, 63, 0.35) 60%);
+    padding: 0 2px;
+  }
+
+  /* subtle grain overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav class="nav" id="nav"></nav>
+
+<div class="deck">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 1 — COVER
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide cover" data-label="Cover" id="s1">
+  <svg class="organ-map" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+    <!-- Abstract organ atlas pattern -->
+    <g fill="none" stroke="#2e5d5d" stroke-width="1.2">
+      <circle cx="300" cy="300" r="60"/>
+      <circle cx="300" cy="300" r="120"/>
+      <circle cx="300" cy="300" r="180"/>
+      <circle cx="300" cy="300" r="240"/>
+    </g>
+    <g fill="#2e5d5d">
+      <!-- 10 organ nodes around the radar -->
+      <circle cx="300" cy="60" r="5"/>
+      <circle cx="441" cy="117" r="5"/>
+      <circle cx="540" cy="228" r="5"/>
+      <circle cx="564" cy="372" r="5"/>
+      <circle cx="488" cy="497" r="5"/>
+      <circle cx="300" cy="540" r="5"/>
+      <circle cx="112" cy="497" r="5"/>
+      <circle cx="36" cy="372" r="5"/>
+      <circle cx="60" cy="228" r="5"/>
+      <circle cx="159" cy="117" r="5"/>
+    </g>
+    <!-- Connecting polygon -->
+    <polygon points="300,90 430,147 520,238 543,372 479,475 300,510 121,475 57,372 80,238 170,147"
+      fill="#2e5d5d" fill-opacity="0.08" stroke="#2e5d5d" stroke-width="1"/>
+  </svg>
+  <div class="cover-content">
+    <div class="wordmark"><span class="a1">Age</span><span class="a2">Atlas</span></div>
+    <div class="tagline">— a map of how you actually age.</div>
+    <div class="cover-meta">
+      <span>Pre-Seed Deck</span>
+      <span>April 2026</span>
+      <span>AgeAtlas.id</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 2 — THE PROBLEM (Founder Story)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s2">
+  <span class="slide-num">02 / 13</span>
+  <span class="slide-label">The Problem</span>
+  <div class="slide-inner">
+    <div class="eyebrow">What we see, every week, in practice</div>
+    <h2 class="h1">Their labs come back <em>"normal."</em><br/>Nothing is wrong.<br/>And yet — something is.</h2>
+
+    <div class="problem-body" style="margin-top: 50px;">
+      <div>
+        <p class="body" style="margin-bottom: 24px;">
+          As practicing physicians — one in <strong>neurology and neurorestoration</strong>, one in <strong>internal medicine and gastroenterology</strong> — we see the same frustration weekly. A patient arrives with fatigue, brain fog, poor sleep, declining performance. They've had a medical check-up. Their results are annotated <em class="italic">"normal."</em>
+        </p>
+        <p class="body" style="margin-bottom: 24px;">
+          But <span class="hl">"normal" is a population statistic</span>, not a functional state. And the MCU itself offers no interpretation, no context, no next step. Patients leave with a stack of numbers — and no idea what any of them mean for their <em class="italic">actual organs</em>.
+        </p>
+        <p class="body">
+          They want a <strong>map</strong>. Not a spreadsheet.
+        </p>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">
+          Banyak pasien datang ke kami dengan hasil lab yang dianggap 'normal', tapi mereka merasakan gejala nyata. Mereka melihat banyak angka, tapi tidak tahu artinya untuk tubuh atau organ mereka. Dan tidak tahu langkah selanjutnya.
+        </div>
+        <div class="quote-attribution">— dr. Nyoman Artha Megayasa &amp; dr. Ahmad Nur Aulia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 3 — THE GAP
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s3">
+  <span class="slide-num">03 / 13</span>
+  <span class="slide-label">The Gap</span>
+  <div class="slide-inner">
+    <div class="eyebrow">The failure mode of conventional MCU</div>
+    <h2 class="h1">Information without <em>interpretation.</em><br/>Results without <em>action.</em></h2>
+    <p class="lead" style="margin-top: 20px;">
+      The Indonesian medical check-up market generated billions in revenue in 2024 — and left patients more confused than informed. The gap is not data. It is <strong>meaning</strong>.
+    </p>
+
+    <div class="gap-grid">
+      <div class="gap-card conventional">
+        <div class="gap-label">The MCU Experience Today</div>
+        <h3>Standard Medical Check-Up</h3>
+        <ul>
+          <li>Data dump: a stack of numbers, binary "normal / abnormal"</li>
+          <li>Uses population reference ranges, not functional optima</li>
+          <li>No organ-level or system-level synthesis</li>
+          <li>No personalized intervention plan</li>
+          <li>No longitudinal tracking — one-shot annual event</li>
+          <li>No structured path from finding → cause → action</li>
+        </ul>
+      </div>
+
+      <div class="gap-card ageatlas">
+        <div class="gap-label">AgeAtlas Experience</div>
+        <h3>Functional Health Platform</h3>
+        <ul>
+          <li>Visual atlas: a functional age per organ, at a glance</li>
+          <li>Uses optimal ranges validated by functional-medicine literature</li>
+          <li>Organ-system dashboard with plain-language synthesis</li>
+          <li>Personalized supplement, exercise, lifestyle plan</li>
+          <li>Quarterly retest cycle — progress visible, measurable</li>
+          <li>Hybrid auto-report + physician consultation — scalable trust</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 4 — THE SOLUTION
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s4">
+  <span class="slide-num">04 / 13</span>
+  <span class="slide-label">The Solution</span>
+  <div class="slide-inner">
+    <div class="eyebrow">Our product</div>
+    <h2 class="h1">AgeAtlas turns a blood test into a <em>map</em> of your body's functional age.</h2>
+
+    <div class="solution-hero" style="margin-top: 50px;">
+      <div class="radar-mockup">
+        <!-- Radar chart mockup SVG -->
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+          <!-- Rings -->
+          <g fill="none" stroke="#d4c9b8" stroke-width="1">
+            <polygon points="200,40 295,85 355,175 355,275 295,365 200,410 105,365 45,275 45,175 105,85" transform="translate(0,-10)"/>
+            <polygon points="200,80 280,115 325,190 325,270 280,345 200,380 120,345 75,270 75,190 120,115" transform="translate(0,-10)" stroke-dasharray="3 3"/>
+            <polygon points="200,120 265,145 300,205 300,265 265,325 200,350 135,325 100,265 100,205 135,145" transform="translate(0,-10)" stroke-dasharray="3 3"/>
+          </g>
+          <!-- Chronological age (center baseline, dashed grey) -->
+          <polygon points="200,160 230,175 245,210 245,255 230,290 200,305 170,290 155,255 155,210 170,175" transform="translate(0,-10)"
+            fill="#d4c9b8" fill-opacity="0.3" stroke="#7fa3a3" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- Functional age shape (orange, the real data) -->
+          <polygon points="200,110 275,150 310,205 300,275 260,335 200,365 130,330 90,270 100,195 130,140" transform="translate(0,-10)"
+            fill="#c9923f" fill-opacity="0.2" stroke="#c9923f" stroke-width="2"/>
+          <!-- Organ nodes -->
+          <g font-family="JetBrains Mono" font-size="9" fill="#1a2e2e" text-anchor="middle">
+            <text x="200" y="25">HEART</text>
+            <text x="320" y="85">BRAIN</text>
+            <text x="370" y="175">KIDNEYS</text>
+            <text x="370" y="275">LIVER</text>
+            <text x="320" y="365">LUNGS</text>
+            <text x="200" y="405">METABOLIC</text>
+            <text x="80" y="365">VASCULAR</text>
+            <text x="30" y="275">IMMUNE</text>
+            <text x="30" y="175">HORMONAL</text>
+            <text x="80" y="85">MUSCULO.</text>
+          </g>
+          <!-- Organ dots at data points -->
+          <g fill="#c9923f">
+            <circle cx="200" cy="100" r="4"/>
+            <circle cx="275" cy="140" r="4"/>
+            <circle cx="310" cy="195" r="4"/>
+            <circle cx="300" cy="265" r="4"/>
+            <circle cx="260" cy="325" r="4"/>
+            <circle cx="200" cy="355" r="4"/>
+            <circle cx="130" cy="320" r="4"/>
+            <circle cx="90" cy="260" r="4"/>
+            <circle cx="100" cy="185" r="4"/>
+            <circle cx="130" cy="130" r="4"/>
+          </g>
+          <!-- Center: Functional Age -->
+          <text x="200" y="220" font-family="Fraunces" font-size="38" font-weight="400" fill="#1a2e2e" text-anchor="middle">43</text>
+          <text x="200" y="245" font-family="JetBrains Mono" font-size="8" fill="#5a6e6e" text-anchor="middle" letter-spacing="2">FUNCTIONAL AGE</text>
+        </svg>
+      </div>
+
+      <div>
+        <p class="lead" style="margin-bottom: 24px; font-size: 20px;">
+          A short questionnaire. An accessible blood test. An intelligent report. And a plan you can actually follow.
+        </p>
+
+        <div class="pillar-list">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-text">
+              <h4>Understand</h4>
+              <p>Visual organ-level Functional Age with per-system drill-down</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-text">
+              <h4>Act</h4>
+              <p>Personalized protocol: supplements, exercise, lifestyle — all evidence-tagged</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div class="pillar-text">
+              <h4>Track</h4>
+              <p>Quarterly retest cycle — watch your numbers move</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">04</div>
+            <div class="pillar-text">
+              <h4>Talk</h4>
+              <p>One-click consultation with a platform physician, included in most tiers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 5 — HOW IT WORKS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s5">
+  <span class="slide-num">05 / 13</span>
+  <span class="slide-label">How It Works</span>
+  <div class="slide-inner">
+    <div class="eyebrow">The end-to-end experience</div>
+    <h2 class="h1">Designed for a patient — not<br/>a clinician's desk.</h2>
+    <p class="body">
+      From curiosity to insight in under two weeks. Fully digital, mobile-first, and built around the one moment that matters: the first view of your organ atlas.
+    </p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">01 · 2 MIN</div>
+        <h4>Quick Check</h4>
+        <p>Free 13-item symptom questionnaire. Instant read, instant package recommendation.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02 · 1 VISIT</div>
+        <h4>Lab Test</h4>
+        <p>Prodia, Pramita, Kalbe, Naleya — existing Indonesian lab infrastructure, integrated via API.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03 · 5 DAYS</div>
+        <h4>Your Atlas</h4>
+        <p>Visual report: Functional Age per organ. Biomarkers in context. Clear priorities.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04 · 30 MIN</div>
+        <h4>Doctor Call</h4>
+        <p>Optional 1-on-1 physician consultation. Included in Recommended and Premium tiers.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 60px; padding: 30px 36px; background: white; border-left: 3px solid var(--amber);">
+      <p class="small" style="font-size: 16px; color: var(--ink); line-height: 1.55;">
+        <strong>Critical architecture:</strong> the platform's clinical logic — scoring, flagging, triage — is <em class="italic">deterministic and auditable</em>. Only the patient-facing narrative uses AI, within tightly constrained prompts and physician-reviewed templates. <strong>Rules decide what is true; AI decides how to say it.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 6 — MARKET
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s6">
+  <span class="slide-num">06 / 13</span>
+  <span class="slide-label">Market</span>
+  <div class="slide-inner">
+    <div class="eyebrow">Why now, why Indonesia</div>
+    <h2 class="h1">A category that is <em>growing</em> —<br/>and critically <em>underserved</em>.</h2>
+
+    <p class="body" style="margin-bottom: 20px;">
+      Preventive health check-up is the fastest-growing segment of Indonesia's health market. Middle-class disposable income is rising. Global functional-medicine players (Function Health, InsideTracker, Parsley) have proven the category — but none are serving Indonesian patients, in Indonesian language, at Indonesian prices. No local digital-first player exists.
+    </p>
+
+    <div class="market-grid">
+      <div class="market-box">
+        <div class="market-label">TAM</div>
+        <div class="market-value">USD 23B</div>
+        <span class="market-unit">— by 2032, globally</span>
+        <p class="market-desc">Global functional medicine lab testing market, growing at <strong>8.5% CAGR</strong>. Asia-Pacific leads.</p>
+      </div>
+      <div class="market-box sam">
+        <div class="market-label">SAM</div>
+        <div class="market-value">USD 72.8B</div>
+        <span class="market-unit">— by 2034, Indonesia</span>
+        <p class="market-desc">Indonesian health &amp; wellness market. Preventive health check-up is the <strong>fastest-growing segment</strong>.</p>
+      </div>
+      <div class="market-box som">
+        <div class="market-label">SOM</div>
+        <div class="market-value">~3M</div>
+        <span class="market-unit">— target adults, Tier-1 cities</span>
+        <p class="market-desc">Urban Indonesian adults 28–55, upper-middle SES, preventive-aware. The <strong>initial served market</strong>.</p>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top: 40px;">
+      <strong>Why now:</strong> (a) Lab infrastructure now supports broader functional panels at B2C prices; (b) government's 2025 <em class="italic">Cek Kesehatan Gratis</em> campaign has educated millions about preventive care; (c) LLM-assisted personalization makes scalable report generation economically viable for the first time.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 7 — COMPETITIVE POSITIONING
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s7">
+  <span class="slide-num">07 / 13</span>
+  <span class="slide-label">Positioning</span>
+  <div class="slide-inner">
+    <div class="eyebrow">The whitespace we occupy</div>
+    <h2 class="h1">No Indonesian digital-first platform<br/>serves this market today.</h2>
+
+    <div class="positioning-map">
+      <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+        <!-- Axes -->
+        <line x1="400" y1="60" x2="400" y2="500" stroke="#d4c9b8" stroke-width="1"/>
+        <line x1="60" y1="280" x2="740" y2="280" stroke="#d4c9b8" stroke-width="1"/>
+
+        <!-- Axis labels -->
+        <text x="400" y="40" font-family="JetBrains Mono" font-size="10" fill="#5a6e6e" text-anchor="middle" letter-spacing="2">PREMIUM / HIGH-TOUCH</text>
+        <text x="400" y="530" font-family="JetBrains Mono" font-size="10" fill="#5a6e6e" text-anchor="middle" letter-spacing="2">AFFORDABLE / SELF-SERVE</text>
+        <text x="50" y="283" font-family="JetBrains Mono" font-size="10" fill="#5a6e6e" text-anchor="end" letter-spacing="2">CLINICIAN-LED</text>
+        <text x="750" y="283" font-family="JetBrains Mono" font-size="10" fill="#5a6e6e" text-anchor="start" letter-spacing="2">ALGORITHMIC</text>
+
+        <!-- Competitors -->
+        <g font-family="Fraunces" font-size="13" fill="#1a2e2e">
+          <!-- Top-right: Premium algorithmic -->
+          <circle cx="620" cy="150" r="6" fill="#7fa3a3"/>
+          <text x="640" y="155">Function Health (US)</text>
+
+          <circle cx="580" cy="210" r="6" fill="#7fa3a3"/>
+          <text x="600" y="215">InsideTracker (US)</text>
+
+          <!-- Top-left: Premium clinician-led -->
+          <circle cx="200" cy="180" r="6" fill="#7fa3a3"/>
+          <text x="220" y="185">Parsley (US)</text>
+
+          <circle cx="160" cy="230" r="6" fill="#7fa3a3"/>
+          <text x="180" y="235">Emagene (Malaysia)</text>
+
+          <circle cx="230" cy="120" r="6" fill="#7fa3a3"/>
+          <text x="250" y="125">Triha / Seraphim (ID)</text>
+
+          <circle cx="280" cy="260" r="6" fill="#7fa3a3"/>
+          <text x="300" y="265">The House / Coraeon (ID)</text>
+
+          <!-- Bottom-right: Affordable algorithmic -->
+          <circle cx="600" cy="400" r="6" fill="#7fa3a3"/>
+          <text x="620" y="405">Superpower (US)</text>
+
+          <!-- Bottom-left: vacant -->
+          <text x="200" y="420" font-family="Instrument Serif" font-size="14" font-style="italic" fill="#5a6e6e">— Conventional GP —</text>
+          <text x="200" y="440" font-family="Instrument Serif" font-size="14" font-style="italic" fill="#5a6e6e">(no functional lens)</text>
+
+          <!-- AgeAtlas position -->
+          <g>
+            <circle cx="520" cy="350" r="24" fill="#c9923f" fill-opacity="0.2" stroke="#c9923f" stroke-width="2"/>
+            <circle cx="520" cy="350" r="12" fill="#c9923f"/>
+            <text x="520" y="355" font-family="Fraunces" font-size="11" font-weight="600" fill="white" text-anchor="middle">A</text>
+            <text x="548" y="355" font-family="Fraunces" font-size="16" font-weight="600" fill="#1a2e2e">AgeAtlas</text>
+            <text x="548" y="372" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#c9923f">— the whitespace.</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <p class="small" style="margin-top: 30px;">
+      <strong>Our position:</strong> Affordable self-serve entry with premium add-ons. Optional physician access bridges algorithmic scale with clinical trust. <em class="italic">Indonesian-built, Indonesian-localized.</em>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 8 — BUSINESS MODEL
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s8">
+  <span class="slide-num">08 / 13</span>
+  <span class="slide-label">Business Model</span>
+  <div class="slide-inner">
+    <div class="eyebrow">Five revenue streams</div>
+    <h2 class="h1">Built for <em>lifetime value</em>,<br/>not single transactions.</h2>
+    <p class="body">
+      Every user enters through one of three tiered test packages. Revenue compounds through retests, consultations, add-ons, and — starting Month 24 — private-label supplements.
+    </p>
+
+    <table class="revenue-table">
+      <thead>
+        <tr>
+          <th>Stream</th>
+          <th>Launch Price (IDR)</th>
+          <th>Gross Margin</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Essential Test</strong><br/><span class="small">~25 biomarkers</span></td>
+          <td><span class="price-pill sec">999,000</span></td>
+          <td>40–50%</td>
+          <td>Entry-tier acquisition</td>
+        </tr>
+        <tr>
+          <td><strong>Recommended Test</strong> <em class="italic">— default</em><br/><span class="small">~50 biomarkers + consultation</span></td>
+          <td><span class="price-pill">1,999,000</span></td>
+          <td>40–50%</td>
+          <td>Primary revenue driver</td>
+        </tr>
+        <tr>
+          <td><strong>Premium Test</strong><br/><span class="small">~75 biomarkers + priority consultation</span></td>
+          <td><span class="price-pill">3,499,000</span></td>
+          <td>40–50%</td>
+          <td>High-value segment</td>
+        </tr>
+        <tr>
+          <td><strong>Add-ons</strong><br/><span class="small">5 launch items: Epigenetic, Hormonal, Food Sensitivity, Omega-3, Nutrigenomic</span></td>
+          <td>599K — 2,999K</td>
+          <td>30–45%</td>
+          <td>Margin expansion</td>
+        </tr>
+        <tr>
+          <td><strong>Consultations</strong> <span class="small">(standalone or repeat)</span></td>
+          <td><span class="price-pill sec">449,000</span></td>
+          <td>55–65%</td>
+          <td>High-margin recurring</td>
+        </tr>
+        <tr>
+          <td><strong>Supplements</strong> <em class="italic">— affiliate → private label (Month 24+)</em></td>
+          <td>variable</td>
+          <td>15% → <strong>60–70%</strong></td>
+          <td>Long-term margin engine</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="small" style="margin-top: 30px;">
+      <strong>Retest is the business.</strong> 50%+ of users return for a second test within 6 months — the compounding engine behind the model.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 9 — UNIT ECONOMICS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s9">
+  <span class="slide-num">09 / 13</span>
+  <span class="slide-label">Economics</span>
+  <div class="slide-inner">
+    <div class="eyebrow">The math, briefly</div>
+    <h2 class="h1">The economics work —<br/>if retest retention works.</h2>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-value">IDR <em>550K</em></div>
+        <div class="metric-label">CAC · Blended</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">IDR <em>2.4M</em></div>
+        <div class="metric-label">AOV · First Test</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">IDR <em>3.6M</em></div>
+        <div class="metric-label">LTV · 24-mo GP</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value"><em>6.5 : 1</em></div>
+        <div class="metric-label">LTV / CAC</div>
+      </div>
+    </div>
+
+    <div class="ltv-narrative">
+      <p>
+        "At baseline assumptions, each paying customer returns <strong style="color: var(--amber)">~6.5× their CAC</strong> in gross profit over 24 months. The single most important lever is retest retention — which is why our product is designed around the retest moment."
+      </p>
+    </div>
+
+    <p class="small" style="margin-top: 30px;">
+      Company-level profitability projected at <strong>3,000–5,000 monthly paying customers</strong> (Month 18–24). Breakeven on first-test gross profit covers CAC by Month 6.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 10 — ROADMAP
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s10">
+  <span class="slide-num">10 / 13</span>
+  <span class="slide-label">Roadmap</span>
+  <div class="slide-inner">
+    <div class="eyebrow">Execution plan</div>
+    <h2 class="h1">Bali first. Indonesia next.<br/>SEA after.</h2>
+    <p class="body">
+      A deliberately staged rollout. Each phase produces the validation needed to unlock the next.
+    </p>
+
+    <div class="roadmap">
+      <div class="roadmap-item active">
+        <div class="roadmap-phase">Now — Month 3 · Private Alpha</div>
+        <h4>Build &amp; Validate</h4>
+        <p>Technical MVP developed by Nyoman using Claude Code. End-to-end flow tested with 10–20 alpha users from our practices. Clinical framework finalized with Advisory Board. Prodia integration live.</p>
+        <span class="roadmap-metric">MVP LIVE · 3 MONTHS</span>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-phase">Month 3 — 6 · Closed Beta (Bali)</div>
+        <h4>Validate the Thesis</h4>
+        <p>150–200 paying users in Bali. Wellness-aware domestic &amp; expat community. NPS target &gt; 50. First retest cohort signal by Month 6.</p>
+        <span class="roadmap-metric">150 PAYING · NPS 50+</span>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-phase">Month 6 — 12 · Public Beta (Jakarta &amp; Surabaya)</div>
+        <h4>Prove Acquisition</h4>
+        <p>Expand to the two largest Indonesian urban markets. Content-led acquisition engine ramps. Add-on catalog completes. Physician network grows to 8–12.</p>
+        <span class="roadmap-metric">1,000+ MONTHLY · CAC &lt; 700K</span>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-phase">Month 12 — 24 · Scale &amp; Profitability</div>
+        <h4>Compound</h4>
+        <p>Additional Tier-1 Indonesian cities. Bilingual (EN + ID) launch. Private-label supplements begin. LTV:CAC matures. Series A conversation window opens.</p>
+        <span class="roadmap-metric">3,000–5,000 MONTHLY · PROFITABLE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 11 — TEAM
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide" id="s11">
+  <span class="slide-num">11 / 13</span>
+  <span class="slide-label">Team</span>
+  <div class="slide-inner">
+    <div class="eyebrow">Founders</div>
+    <h2 class="h1">Two physicians, two specialties,<br/>two roles — <em>one thesis</em>.</h2>
+    <p class="body">
+      Rare in Indonesian healthtech: the founding team <em class="italic">is</em> the medical authority. Not a business duo with a medical advisor. Not a technical team with a clinical board. Two practicing specialists, complementary by design.
+    </p>
+
+    <div class="team-grid">
+      <div class="founder">
+        <div class="founder-avatar">N</div>
+        <div>
+          <div class="founder-role">Co-Founder · Technical &amp; Product</div>
+          <h3>dr. Nyoman Artha Megayasa</h3>
+          <div class="founder-spec">Spesialis Neurologi &amp; Neurorestorasi</div>
+          <p class="founder-desc">
+            Leads product development and engineering. Self-taught technical builder; will transition to full-time post-funding while keeping a part-time clinical presence for ongoing medical grounding. Owner of the platform's brain-and-cognitive clinical framework.
+          </p>
+        </div>
+      </div>
+
+      <div class="founder">
+        <div class="founder-avatar aulia">A</div>
+        <div>
+          <div class="founder-role">Co-Founder · External &amp; Commercial</div>
+          <h3>dr. Ahmad Nur Aulia</h3>
+          <div class="founder-spec">Spesialis Penyakit Dalam &amp; Gastroenterologi</div>
+          <p class="founder-desc">
+            Leads partnerships, clinical network, and go-to-market. Front-of-house for lab partner relationships (Prodia, Pramita, Kalbe, Naleya), physician recruitment, and community presence. Owner of the platform's metabolic, gut, and systemic clinical framework.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 50px; padding: 24px 30px; background: white; border-left: 3px solid var(--amber);">
+      <p class="small" style="font-size: 15px; color: var(--ink); line-height: 1.55;">
+        <strong>Post-funding hires (next 12 months):</strong> Clinical Advisory Board (3–5 physicians, honorarium + equity) · 1 Operations lead (Bali closed beta management) · 1 Senior engineer <em class="italic">(joining after MVP traction validated, for security, compliance, and scale)</em>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 12 — THE ASK
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide ask-slide" id="s12">
+  <span class="slide-num" style="color: rgba(255,255,255,0.5);">12 / 13</span>
+  <span class="slide-label" style="color: var(--amber);">The Ask</span>
+  <div class="slide-inner">
+    <div class="eyebrow">Pre-seed, 15 months runway</div>
+    <h2 class="h-display">We're raising <em>IDR 5 Miliar</em>.</h2>
+
+    <div class="ask-number">IDR 5B<br/><em>~ USD 300K · 5–15% equity</em></div>
+
+    <p class="body" style="color: rgba(255,255,255,0.9); max-width: 720px; font-size: 18px;">
+      Targeted at angel syndicates and early-stage healthtech investors in Indonesia. The capital funds the path to proven product-market fit in Bali and validated expansion into Jakarta and Surabaya.
+    </p>
+
+    <div class="use-of-funds">
+      <div class="fund-item">
+        <div class="fund-pct">36%</div>
+        <p><strong>Team build-out</strong> — Operations lead, senior engineer (post-MVP), medical advisors</p>
+      </div>
+      <div class="fund-item">
+        <div class="fund-pct">16%</div>
+        <p><strong>Bali closed beta</strong> — Lab cost subsidies, pilot marketing, ops</p>
+      </div>
+      <div class="fund-item">
+        <div class="fund-pct">12%</div>
+        <p><strong>MVP &amp; tooling</strong> — Infrastructure, AI subscriptions, Claude Code enterprise</p>
+      </div>
+      <div class="fund-item">
+        <div class="fund-pct">10%</div>
+        <p><strong>Brand &amp; content</strong> — Pre-launch content library, landing page, PR</p>
+      </div>
+      <div class="fund-item">
+        <div class="fund-pct">8%</div>
+        <p><strong>Clinical &amp; regulatory</strong> — Legal, BPOM advisory, compliance</p>
+      </div>
+      <div class="fund-item">
+        <div class="fund-pct">6%</div>
+        <p><strong>Medical Advisory Board</strong> — Physician honoraria + equity</p>
+      </div>
+      <div class="fund-item">
+        <div class="fund-pct">6%</div>
+        <p><strong>Lab working capital</strong> — Integration &amp; partner deposits</p>
+      </div>
+      <div class="fund-item">
+        <div class="fund-pct">6%</div>
+        <p><strong>Buffer &amp; contingency</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 13 — VISION / CLOSE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="slide vision-slide" id="s13">
+  <span class="slide-num" style="color: rgba(255,255,255,0.4);">13 / 13</span>
+  <span class="slide-label" style="color: var(--amber);">Vision</span>
+  <div class="slide-inner">
+    <h2 class="h-display">
+      In ten years, every urban Indonesian adult should know their Functional Age —<br/>
+      and what to do about it.
+    </h2>
+    <p class="vision-tagline">
+      That's the map we're building.<br/>
+      We'd like your help to build it faster.
+    </p>
+    <div class="contact-line">
+      AgeAtlas.id · Nyoman &amp; Aulia · April 2026
+    </div>
+  </div>
+</section>
+
+</div> <!-- /deck -->
+
+<script>
+  // Nav dots
+  const slides = document.querySelectorAll('.slide');
+  const nav = document.getElementById('nav');
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'nav-dot';
+    dot.dataset.index = i;
+    dot.title = `Slide ${i+1}`;
+    dot.addEventListener('click', () => slide.scrollIntoView({ behavior: 'smooth' }));
+    nav.appendChild(dot);
+  });
+
+  // Intersection observer for active state + fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const idx = Array.from(slides).indexOf(entry.target);
+        document.querySelectorAll('.nav-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+        });
+      }
+    });
+  }, { threshold: 0.35 });
+
+  slides.forEach(s => observer.observe(s));
+
+  // Keyboard navigation
+  let currentSlide = 0;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+      slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      currentSlide = Math.max(currentSlide - 1, 0);
+      slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'Home') {
+      currentSlide = 0;
+      slides[0].scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'End') {
+      currentSlide = slides.length - 1;
+      slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  // Track current slide on scroll
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + window.innerHeight / 2;
+    slides.forEach((s, i) => {
+      if (s.offsetTop <= scrollPos && s.offsetTop + s.offsetHeight > scrollPos) {
+        currentSlide = i;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
